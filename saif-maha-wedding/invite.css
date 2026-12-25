@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 html.lock,html.lock body{overflow:hidden;height:100%}
 #silk{position:fixed;inset:0;background:var(--dark) url(m/silk.jpg) center/cover;z-index:-1}
 #stage{position:relative;height:100svh;overflow:hidden}
-#story{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:opacity 1.6s}
+#story{background:url(m/poster.jpg) 50% 45%/cover;position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:opacity 1.6s}
 @media(min-aspect-ratio:3/4){#story{object-fit:contain;-webkit-mask:linear-gradient(90deg,#0000 calc(50% - 28.1svh),#000 calc(50% - 20svh) calc(50% + 20svh),#0000 calc(50% + 28.1svh));mask:linear-gradient(90deg,#0000 calc(50% - 28.1svh),#000 calc(50% - 20svh) calc(50% + 20svh),#0000 calc(50% + 28.1svh))}}
 #veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lift{position:absolute;inset:0;width:100%;cursor:grab;touch-action:none}

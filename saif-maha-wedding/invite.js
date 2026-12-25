@@ -4,7 +4,9 @@ const guest=(new URLSearchParams(location.search).get('to')||'').replace(/\s+/g,
 root.classList.add('lock');history.scrollRestoration='manual';scrollTo(0,0);
 /* ---------- music: the story score, then a quiet loop */
 const AC=window.AudioContext||window.webkitAudioContext;let ac,gain,bufs=[];
-const raw=['m/story.mp3','m/loop.mp3'].map(u=>fetch(u).then(r=>r.arrayBuffer()).catch(()=>null));
+/* the first picture comes before the heavy files */
+const ready=new Promise(r=>{document.readyState==='complete'?r():addEventListener('load',r);setTimeout(r,4000)});
+const raw=['m/story.mp3','m/loop.mp3'].map(u=>ready.then(()=>fetch(u)).then(r=>r.arrayBuffer()).catch(()=>null));
 const sound=async()=>{if(!AC||ac)return;ac=new AC();ac.resume();gain=ac.createGain();gain.connect(ac.destination);gain.gain.value=.85;$('snd').hidden=false;
  const t0=performance.now();try{bufs=await Promise.all((await Promise.all(raw)).map(b=>b&&ac.decodeAudioData(b)))}catch{return}
  const el=(performance.now()-t0)/1000,play=(b,at,off,loop)=>{if(!b)return null;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=loop;s.connect(g).connect(gain);s.start(ac.currentTime+at,off);return g};
@@ -13,7 +15,7 @@ const quick=()=>{if(sound.story)sound.story.gain.linearRampToValueAtTime(0,ac.cu
 $('snd').onclick=()=>{const on=ac.state==='running';on?ac.suspend():ac.resume();$('snd').classList.toggle('off',on)};
 document.addEventListener('visibilitychange',()=>{if(ac&&!$('snd').classList.contains('off'))document.hidden?ac.suspend():ac.resume()});
 /* the film is loaded whole, so iPhones play it even where the host skips byte ranges */
-const film=calm?Promise.resolve():fetch('m/story.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{story.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));story.load()});film.catch(()=>{});
+const film=calm?Promise.resolve():ready.then(()=>fetch('m/story.mp4')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{story.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));story.load()});film.catch(()=>{});
 /* ---------- envelope */
 let shown=false,opened=false;
 const showEnv=()=>{if(shown)return;shown=true;env.hidden=false;env.offsetWidth;env.classList.add('up');$('skip').hidden=true;setTimeout(()=>{story.style.opacity=0},1600)};
