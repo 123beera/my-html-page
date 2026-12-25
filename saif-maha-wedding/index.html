@@ -10,12 +10,56 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="دعوة زفاف سيف ومها">
 <meta property="og:description" content="ارفعوا الطرحة، وادخلوا الحكاية">
-<meta property="og:image" content="https://saif-maha-wedding.higgsfield.app/m/og.jpg">
+<meta property="og:url" content="https://123beera.github.io/my-html-page/saif-maha-wedding/">
+<meta property="og:image" content="https://123beera.github.io/my-html-page/saif-maha-wedding/m/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<!-- opens the invitation and keeps the guest's name (?to=) -->
-<script>location.replace('https://saif-maha-wedding.higgsfield.app/' + location.search)</script>
-<noscript><meta http-equiv="refresh" content="0;url=https://saif-maha-wedding.higgsfield.app/"></noscript>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1311;font:24px serif}a{color:#faeede}</style>
+<link rel="icon" href="m/icon.svg">
+<link rel="stylesheet" href="invite.css">
 </head>
-<body><a href="https://saif-maha-wedding.higgsfield.app/">افتحوا الدعوة</a></body>
+<body>
+<main id="inv">
+<div id="silk"></div>
+<section id="stage" aria-label="افتتاحية الدعوة">
+  <video id="story" muted playsinline preload="auto" poster="m/poster.jpg"></video>
+  <div id="frame">
+    <div id="env" hidden>
+      <div class="flap"><img class="b" src="m/flapb.webp" alt=""><img class="f" src="m/flapf.webp" alt=""></div>
+      <img class="body" src="m/body.webp" alt="">
+      <div class="sheets"><i></i><i></i><article>
+        <p>تتشرّف</p><h2>أم سيف وأم مها</h2><p>بدعوتكم لحضور حفل زفاف</p><h1>سيـف&nbsp; و&nbsp; مهــا</h1></article></div>
+      <img class="pocket" src="m/pocket.webp" alt="">
+      <button id="openEnv" type="button"><span>افتحوا الظرف</span></button>
+    </div>
+  </div>
+  <canvas id="veil" aria-hidden="true"></canvas>
+  <button id="lift" type="button" aria-label="ارفعوا الطرحة لفتح الدعوة"></button>
+  <p id="hint"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>ارفعوا الطرحة</p>
+  <button id="skip" type="button" hidden>تخطّي</button>
+  <p id="down"><svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg>انزلوا للتفاصيل</p>
+</section>
+
+<section class="paper" id="date"><b class="t"></b><b class="r"></b><b class="d"></b><b class="l"></b>
+  <h2>أبريل <i>2027</i></h2>
+  <div id="cal"></div>
+  <p class="big">مساء الجمعة</p>
+  <div class="two"><p>الحضور<span><i>8:00</i> مساءً</span></p><p>الزفّة<span><i>9:30</i> مساءً</span></p></div>
+  <p class="soft">باقي على الفرح</p>
+  <div id="count" dir="rtl"><p><i data-c="d">0</i>يوم</p><p><i data-c="h">0</i>ساعة</p><p><i data-c="m">0</i>دقيقة</p><p><i data-c="s">0</i>ثانية</p></div>
+  <p class="big">قاعة السديم، الشارقة</p>
+  <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Sharjah" target="_blank" rel="noopener">موقع القاعة</a><a href="m/wedding.ics">أضيفوه للتقويم</a></div>
+</section>
+
+<section id="end">
+  <p class="v">تلاقـــت القلوبُ والفــــرحُ ميعادُها</p><p class="v">وازدانت الليلــــةُ بنــــورِ أعيادِها</p>
+  <p>الحمد لله على فرحةٍ سكنت قلوبنا<br>وليلةٍ جمعتنا بمن نُحبّ</p>
+  <p>بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p>
+  <p class="v">زيّنــــوا ليلتهما بدعواتكــــم</p>
+  <div id="turn"><canvas id="spin" width="720" height="800" role="img" aria-label="ظلّ العروس والمعرس وهما يدوران"></canvas><p id="tip">حرّكوا إصبعكم، والعروس تدور معكم</p></div>
+  <small dir="ltr">thetamm.ae</small>
+</section>
+<button id="snd" type="button" aria-label="الموسيقى" hidden><svg viewBox="0 0 24 24"><path d="M4 10v4h3.500L12 18V6L7.500 10z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+
+</main>
+<script src="invite.js"></script>
+</body>
 </html>
